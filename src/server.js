@@ -1,3 +1,6 @@
+import dotenv from "dotenv";
+dotenv.config();
+
 import { createApp } from "./app.js";
 import { DEFAULT_DB_PATH, openDatabase } from "./db/connection.js";
 import { resetDatabase } from "./db/reset.js";
@@ -8,7 +11,11 @@ const dbPath = DEFAULT_DB_PATH;
 /** Load the lab data the first time the app is started. */
 function prepareDatabase() {
   const db = openDatabase(dbPath);
-  const users = db.prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'users'").get();
+  const users = db
+    .prepare(
+      "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'users'",
+    )
+    .get();
   db.close();
 
   if (!users) {
