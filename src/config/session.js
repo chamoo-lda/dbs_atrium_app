@@ -1,6 +1,9 @@
 /**
  * Session settings for Atrium.
  */
+import dotenv from "dotenv";
+dotenv.config();
+
 import crypto from "crypto";
 
 const ATRIUM_SESSION_SECRET = process.env.ATRIUM_SESSION_SECRET;
