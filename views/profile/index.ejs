@@ -28,7 +28,6 @@
       <p class="eyebrow">Keep it current</p>
       <h2 id="edit-profile-title">Edit your details</h2>
       <form method="post" action="/profile">
-        <input type="hidden" name="userId" value="<%= currentUser.id %>">
         <div class="field">
           <label for="email">Email</label>
           <input type="text" id="email" name="email" value="<%= currentUser.email %>">
