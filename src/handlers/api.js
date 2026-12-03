@@ -10,7 +10,17 @@ export function profileJson(req, res) {
   const person = db.prepare(PROFILE_QUERY).get(req.params.id);
 
   if (!person) {
-    return res.status(404).json({ error: "There is no colleague with that id." });
+    return res
+      .status(404)
+      .json({ error: "There is no colleague with that id." });
+  }
+  /** Fixed users looking up other profiles */
+  const isSelf = person.id === req.currentUser.id;
+  const isAdmin = req.currentUser.role === "admin";
+  if (!isSelf && !isAdmin) {
+    return res
+      .status(403)
+      .json({ error: "You can only read your own profile." });
   }
 
   res.json({
@@ -20,7 +30,7 @@ export function profileJson(req, res) {
     email: person.email,
     department: person.department,
     role: person.role,
-    bio: person.bio
+    bio: person.bio,
   });
 }
 
@@ -29,11 +39,13 @@ export function staffAccountsJson(req, res) {
   const db = req.app.locals.db;
   const people = db.prepare(ACCOUNTS_QUERY).all();
 
-  res.json(people.map((person) => ({
-    id: person.id,
-    displayName: person.display_name,
-    username: person.username,
-    department: person.department,
-    role: person.role
-  })));
+  res.json(
+    people.map((person) => ({
+      id: person.id,
+      displayName: person.display_name,
+      username: person.username,
+      department: person.department,
+      role: person.role,
+    })),
+  );
 }
